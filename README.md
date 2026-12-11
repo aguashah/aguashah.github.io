@@ -1,8 +1,8 @@
-# slicingreaper.github.io
+# aguashah.github.io
 
 > ✍️ **Hand-coded.** Written by me, no AI.
 
-My GitHub Pages site, live at **https://slicingreaper.github.io**.
+My GitHub Pages site, live at **https://aguashah.github.io**.
 
 It's my first web project from 2024: a single hand-written `index.html` with a heading, a welcome line and a GIF. I built it while learning how GitHub Pages works. It's kept as the starting point for a real portfolio.
 
