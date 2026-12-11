@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Desktop widgets: live demo</title>
+<style>
+  html,body{margin:0;height:100%;background:#05070d;color:#cfefff;font:13px/1.4 "SF Mono",Menlo,ui-monospace,monospace;overflow:hidden}
+  #bar{position:fixed;top:0;left:0;right:0;height:44px;display:flex;align-items:center;gap:10px;padding:0 14px;background:#0a1222;border-bottom:1px solid #1d3050;z-index:10;overflow-x:auto;white-space:nowrap}
+  #bar a,#bar button{color:#3ef0ff;text-decoration:none;background:none;border:1px solid #1d3050;padding:4px 9px;border-radius:4px;font:inherit;cursor:pointer}
+  #bar a.on{background:#3ef0ff;color:#05070d}
+  #bar .t{color:#5d7a99;margin-right:4px}
+  #stage{position:fixed;top:44px;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center}
+  #screen{position:relative;width:1770px;height:1072px;transform-origin:center center;flex:none;overflow:hidden;
+    background:radial-gradient(ellipse at 30% 20%,#1b2a4a 0%,#0b1226 45%,#04060c 100%);box-shadow:0 0 0 1px #1d3050,0 20px 60px #000a;border-radius:10px}
+  body.solo #screen{width:780px;height:520px}
+  #note{position:absolute;left:30px;bottom:30px;color:#5d7a99;max-width:520px;font-size:12px}
+  #ctl{position:fixed;top:44px;right:0;height:calc(100% - 44px);width:min(820px,100vw);border:0;border-left:1px solid #1d3050;background:#05070d;z-index:9;display:none}
+  body.ctl #ctl{display:block}
+</style>
+</head>
+<body>
+<div id="bar"><span class="t">WIDGETS//DEMO</span><a href="./" id="all">ALL (DESKTOP)</a><span id="links"></span><button id="ctlb">WIDGET//CTL ▸</button><button id="reset" title="Clear the demo's saved data">RESET</button><a href="../demos/">← PRODUCTS</a></div>
+<div id="stage"><div id="screen"><div id="note">Live demo: the real widget code runs in your browser. Python backends run in Pyodide, shell commands in a simulated bash, and your data stays in this browser. NET//PAUSE is simulated. DOOM uses the free shareware episode.</div></div></div>
+<iframe id="ctl" title="WIDGET//CTL" src="about:blank"></iframe>
+<script type="module">
+  const list = [['studyterm','STUDY'],['doubloons','WALLET'],['hard75','75 HARD'],['notepad','NOTEPAD'],['quote','QUOTE'],['netpause','NET PAUSE'],['tetris','TETRIS'],['g2048','2048'],['pong','PONG'],['pongduo','PONG DUO'],['outpost','OUTPOST'],['globe','GLOBE'],['atlas','ATLAS'],['wordle','WORDLE'],['doom','DOOM']];
+  const q = new URLSearchParams(location.search).get('w');
+  document.getElementById('links').innerHTML = list.map(([id, n]) => `<a href="?w=${id}" class="${q === id ? 'on' : ''}">${n}</a>`).join(' ');
+  if (!q) document.getElementById('all').classList.add('on');
+  const fit = () => { const s = document.getElementById('screen'), st = document.getElementById('stage');
+    const k = Math.min(st.clientWidth / s.offsetWidth, st.clientHeight / s.offsetHeight, q ? 1.6 : 1) * 0.98; s.style.transform = `scale(${k})`; };
+  addEventListener('resize', fit); fit();
+  document.getElementById('ctlb').onclick = () => { const f = document.getElementById('ctl'); if (f.src === 'about:blank') f.src = 'ctl.html'; document.body.classList.toggle('ctl'); };
+  document.getElementById('reset').onclick = () => { for (const k of ['ubfs-v1', 'wctl', 'np-demo']) localStorage.removeItem(k); location.reload(); };
+  if (new URLSearchParams(location.search).get('ctl')) document.getElementById('ctlb').click();
+  import('./js/main.js');
+</script>
+</body>
+</html>

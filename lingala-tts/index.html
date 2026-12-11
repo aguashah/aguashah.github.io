@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lingala TTS: live demo</title><style>body{margin:0;background:#0d0b14;color:#eee;font:16px/1.55 -apple-system,system-ui,Segoe UI,Roboto,sans-serif}
+main{max-width:920px;margin:0 auto;padding:40px 20px 80px}a{color:#ff5ad9}h1{font-size:2.2em;margin:.2em 0}
+.tag{display:inline-block;background:#2a2340;border-radius:99px;padding:3px 12px;font-size:.85em;margin-right:6px}
+.shots{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:28px 0}.shots img{width:200px;border-radius:22px;box-shadow:0 8px 30px #0008}
+table{border-collapse:collapse;width:100%;font-size:.95em}td{border-top:1px solid #2a2340;padding:8px;vertical-align:top}
+.note{background:#1b1628;border-left:3px solid #ff5ad9;padding:12px 16px;border-radius:6px;margin:20px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}.card{background:#1b1628;border-radius:14px;padding:18px}
+.btn{display:inline-block;background:#ff5ad9;color:#120c1c;font-weight:700;padding:10px 18px;border-radius:99px;text-decoration:none;margin-top:8px}
+textarea{width:100%;box-sizing:border-box;min-height:90px;background:#1b1628;color:#eee;border:1px solid #3a2f55;border-radius:10px;padding:12px;font:18px/1.4 inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}.chip{background:#2a2340;border:0;color:#eee;border-radius:99px;padding:6px 12px;cursor:pointer;font:inherit}
+button.btn{border:0;cursor:pointer;font:inherit}#status{color:#b9a3e6;min-height:1.4em}#norm{color:#8f86a8;font-size:.9em}</style></head><body><main>
+<p><a href="../demos/">← All demos</a></p><h1>Lingala TTS</h1>
+<span class="tag">Text-to-speech</span><span class="tag">Runs in your browser</span><span class="tag">Open source</span>
+<p>Type Lingala and hear it spoken. The model runs on your device with ONNX Runtime, and the text normalizer (numbers, prices, tone marks) is the project's real Python code running in Pyodide. Nothing is sent to a server.</p>
+<div class="row" id="samples"></div>
+<textarea id="text">Mbote! Ozali malamu?</textarea>
+<div class="row"><button class="btn" id="speak">▶ Speak</button>
+<label>Speed <input type="range" id="speed" min="0.7" max="1.4" step="0.05" value="1"></label>
+<a id="dl" class="chip" style="display:none" download="lingala.wav">⬇ WAV</a></div>
+<div id="status">The voice (about 110 MB) downloads once, on your first ▶.</div><div id="norm"></div>
+<div class="note"><b>Which voice is this?</b> The baseline: Coqui's open <i>openbible</i> VITS voice, before this project's fine-tuning. The pipeline in the repo cleans more data and fine-tunes it to sound less like scripture reading. Source and training pipeline: <a href="https://github.com/SlicingReaper/lingala-tts">github.com/SlicingReaper/lingala-tts</a>.</div>
+<p style="font-size:.85em;color:#8f86a8">Voice weights © contributors, CC BY-SA 4.0, derived from BibleTTS / open.bible (Biblica) and Coqui TTS. <a href="voice/ATTRIBUTION.md">Full attribution</a>.</p>
+</main>
+<script type="module" src="app.mjs"></script></body></html>

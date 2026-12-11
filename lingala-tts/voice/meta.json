@@ -1,0 +1,8 @@
+{
+  "sample_rate": 22050,
+  "source_checkpoint": "runs/base_openbible/lingala/model_file.pth",
+  "architecture": "VITS (Coqui)",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Lingala voice derived from BibleTTS / open.bible (Biblica) and Coqui openbible VITS; see ATTRIBUTION.md. Weights licensed CC BY-SA 4.0.",
+  "exported_utc": "2026-12-11T08:20:53Z"
+}
