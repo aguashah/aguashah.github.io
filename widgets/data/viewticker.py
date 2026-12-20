@@ -233,9 +233,15 @@ def status():
         rows, st = read_hist(), jload(STATE, {})
         keys = [c["key"] for c in chans]
     out = {"demo": demo, "now": now, "last": st.get("_last"), "keys": keys, "ranges": {}, "channels": []}
+    # a channel added later has no value in older samples: use its first known value there, so adding one
+    # doesn't show up as a jump in the combined chart
+    first = {}
+    for _, vals in rows:
+        for k, v in vals.items():
+            first.setdefault(k, v)
     for label, span in RANGES.items():
         sel = series(rows, span, now)
-        out["ranges"][label] = {"t": [r[0] for r in sel], "v": {k: [r[1].get(k, 0) for r in sel] for k in keys}}
+        out["ranges"][label] = {"t": [r[0] for r in sel], "v": {k: [r[1].get(k, first.get(k, 0)) for r in sel] for k in keys}}
     last = rows[-1][1] if rows else {}
     for k in keys:
         s = st.get(k, {})
