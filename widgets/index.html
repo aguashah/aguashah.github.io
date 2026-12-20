@@ -24,7 +24,7 @@
 <div id="stage"><div id="screen"><div id="note">Live demo: the real widget code runs in your browser. Python backends run in Pyodide, shell commands in a simulated bash, and your data stays in this browser. NET//PAUSE is simulated. DOOM uses the free shareware episode.</div></div></div>
 <iframe id="ctl" title="WIDGET//CTL" src="about:blank"></iframe>
 <script type="module">
-  const list = [['studyterm','STUDY'],['doubloons','WALLET'],['hard75','75 HARD'],['notepad','NOTEPAD'],['quote','QUOTE'],['netpause','NET PAUSE'],['tetris','TETRIS'],['g2048','2048'],['pong','PONG'],['pongduo','PONG DUO'],['outpost','OUTPOST'],['globe','GLOBE'],['atlas','ATLAS'],['wordle','WORDLE'],['doom','DOOM']];
+  const list = [['studyterm','STUDY'],['doubloons','WALLET'],['hard75','75 HARD'],['notepad','NOTEPAD'],['quote','QUOTE'],['netpause','NET PAUSE'],['tetris','TETRIS'],['g2048','2048'],['pong','PONG'],['pongduo','PONG DUO'],['outpost','OUTPOST'],['globe','GLOBE'],['atlas','ATLAS'],['wordle','WORDLE'],['doom','DOOM'],['viewticker','VIEW TICKER']];
   const q = new URLSearchParams(location.search).get('w');
   document.getElementById('links').innerHTML = list.map(([id, n]) => `<a href="?w=${id}" class="${q === id ? 'on' : ''}">${n}</a>`).join(' ');
   if (!q) document.getElementById('all').classList.add('on');
