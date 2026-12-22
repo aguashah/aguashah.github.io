@@ -128,7 +128,7 @@ def write_hist(rows):
 
 # ── collect ──
 def collect(force=False):
-    if PAUSE_FLAG.exists() and not force:
+    if PAUSE_FLAG.exists():
         return {"skipped": "net paused"}
     chans = jload(CFG, {}).get("channels", [])
     if not chans:
@@ -146,36 +146,62 @@ def collect(force=False):
             rss = read_rss(cid)
         except Exception as e:
             rss, s["rss_err"] = None, str(e)[:80]
-        if rss is not None:
+        # An empty feed for a channel that had videos is a failed read, not "no videos" (YouTube's feed sometimes
+        # answers 200 with no entries). Treat it like an error so it can't become an anchor.
+        if rss is not None and not rss and s.get("recent"):
+            rss, s["rss_err"] = None, "empty feed"
+        rss_ok = rss is not None
+        if rss_ok:
             s.pop("rss_err", None)
             s["recent"] = rss
         cur = {r["id"]: r["views"] for r in (rss or [])}
+        pub = {r["id"]: r.get("published", "") for r in (rss or [])}
         if force or now - s.get("about_ts", 0) >= ABOUT_EVERY or "A" not in s:
             try:
                 a = read_about(cid)
                 s.update(about_ts=now, name=a["name"], subs=a["subs"], videos=a["videos"])
                 s.pop("about_err", None)
-                if a["views"] != s.get("A_raw"):
-                    # new counter value → new anchor. Never let the graph step down: the counter can lag the RSS counts.
+                # new counter value → new anchor, but only together with a good feed read: an anchor without the
+                # feed would count every feed video from 0 on the next sample (the 22 Dec +11K Leonida jump).
+                if a["views"] != s.get("A_raw") and rss_ok:
                     s["A_raw"] = a["views"]
+                    # never let the graph step down: the counter can lag the feed counts
                     s["A"] = max(a["views"], prev.get(key, 0))
                     s["base"] = dict(cur)
                     s["seen"] = dict(cur)
+                    s["anchor_iso"] = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(now))
             except Exception as e:
                 s["about_err"] = str(e)[:80]
                 errs.append(f"{key}: {e}")
-        if "A" not in s:
+        if "A" not in s or not rss_ok:
+            # no fresh reading: carry the last value, never invent views
             if key in prev:
                 vals[key] = prev[key]
+            if not rss_ok:
+                errs.append(f"{key}: feed {s.get('rss_err')}")
             continue
         seen = s.setdefault("seen", {})
-        for vid, v in cur.items():
-            seen[vid] = max(v, seen.get(vid, 0))
         base = s.get("base", {})
+        anchor = s.get("anchor_iso", "")
+        for vid, v in cur.items():
+            # a video missing from the anchor only counts from 0 if it was published after the anchor
+            if vid not in base and vid not in seen and anchor and pub.get(vid, "") and pub[vid] < anchor:
+                base[vid] = v
+            seen[vid] = max(v, seen.get(vid, 0))
+        s["base"] = base
         live = s["A"] + sum(max(0, v - base.get(vid, 0)) for vid, v in seen.items())
         # keep 'seen' small: only videos still in the feed or part of the current anchor
         s["seen"] = {k: v for k, v in seen.items() if k in cur or k in base}
-        vals[key] = max(live, prev.get(key, 0))
+        s["base"] = {k: v for k, v in base.items() if k in s["seen"] or k in cur}
+        live = max(live, prev.get(key, 0))
+        # last guard: one 15-min sample can't add more than the channel's whole feed has, or 25% of its total
+        jump = live - prev.get(key, live)
+        if key in prev and jump > max(2000, 0.25 * prev[key]):
+            errs.append(f"{key}: jump of {jump} held back, re-anchoring")
+            s["A"], s["base"], s["seen"] = prev[key], dict(cur), dict(cur)
+            s["anchor_iso"] = time.strftime("%Y-%m-%dT%H:%M:%S+00:00", time.gmtime(now))
+            live = prev[key]
+        vals[key] = live
     st["_last"] = now
     jsave(STATE, st)
     if vals:
