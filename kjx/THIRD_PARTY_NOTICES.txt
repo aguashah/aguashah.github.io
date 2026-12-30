@@ -1,0 +1,28 @@
+KJX: THIRD-PARTY NOTICES
+
+DATA
+- Wikidata (wikidata.org): CC0 1.0, public domain dedication. Wikidata's wrecks around Scotland and Wales come from two public registers:
+  Contains Historic Environment Scotland data (Canmore) (c) Historic Environment Scotland, licensed under the Open Government Licence v3.0.
+  Contains site data from the National Monuments Record of Wales, (c) Crown Database Right: RCAHMW, licensed under the Open Government Licence v3.0.
+  https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+- Wrecks in US waters: NOAA Office of Coast Survey, ENC Direct to GIS. Not an official NOAA product, not endorsed by NOAA. NOT FOR NAVIGATION. NOAA user agreement: https://charts.noaa.gov/ENCs/Agreement.shtml
+- Place names, sea names and borders: Natural Earth (naturalearthdata.com), public domain.
+- Article text: Wikipedia contributors, CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/), excerpts, linked to the article on each entry.
+- Photos: Wikimedia Commons, each under the licence shown below the photo, with its author.
+- Historical borders: historical-basemaps by Andre Ourednik, GNU GPL version 3 (https://www.gnu.org/licenses/gpl-3.0.html). Downloaded unmodified from the source: https://github.com/aourednik/historical-basemaps. That licence covers the border files, not KJX.
+- Deep-time coastlines: served by the GPlates Web Service (EarthByte, University of Sydney), from these plate models, all CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/):
+  Merdith et al. 2021, doi:10.5281/zenodo.4320873
+  Mueller et al. 2022, doi:10.5281/zenodo.10910449
+  Mueller et al. 2019, doi:10.5281/zenodo.10525286
+
+MAP IMAGERY
+- GEBCO: Imagery reproduced from the GEBCO_2026 Grid, GEBCO Compilation Group (2026). Not to be used for navigation or for any purpose relating to safety at sea.
+- EMODnet Bathymetry: created by EMODnet, owned by the EU, CC BY 4.0. Land areas: (c) OpenStreetMap contributors, openstreetmap.org/copyright. Not for navigation.
+- NASA: we acknowledge the use of imagery provided by services from NASA's Global Imagery Browse Services (GIBS). NASA does not endorse this product.
+- USGS: map services and data available from U.S. Geological Survey, National Geospatial Program.
+Some imagery is recoloured by KJX.
+
+SOFTWARE
+- CesiumJS: Apache License 2.0. Its full licence and its own third-party notices follow below.
+- This software contains source code provided by NVIDIA Corporation (part of CesiumJS).
+- Electron: MIT, and Chromium with its components. The full texts (LICENSE.electron.txt and LICENSES.chromium.html) are in the desktop app under Contents/Resources.
