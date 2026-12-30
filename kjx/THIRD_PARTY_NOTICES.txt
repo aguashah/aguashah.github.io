@@ -25,4 +25,4 @@ Some imagery is recoloured by KJX.
 SOFTWARE
 - CesiumJS: Apache License 2.0. Its full licence and its own third-party notices follow below.
 - This software contains source code provided by NVIDIA Corporation (part of CesiumJS).
-- Electron: MIT, and Chromium with its components. The full texts (LICENSE.electron.txt and LICENSES.chromium.html) are in the desktop app under Contents/Resources.
+- Electron (desktop app only): MIT, and Chromium with its components. The full texts (LICENSE.electron.txt and LICENSES.chromium.html) are in the desktop app under Contents/Resources.
